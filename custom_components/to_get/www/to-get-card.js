@@ -5,7 +5,7 @@
  * Colours come from the Home Assistant theme; set --to-get-accent to change the accent (or --tg-accent on ha-card,
  * from card-mod). The count strip also takes --tg-glow, --tg-name-size, --tg-name-transform and --tg-name-spacing.
  */
-const TG_VERSION = "0.2.0";
+const TG_VERSION = "0.2.1";
 
 const TG_OFFLINE = "Couldn't reach Home Assistant. Check the connection and try again.";
 const TG_STARTING = "Waiting for To Get to load in Home Assistant…";
@@ -485,6 +485,12 @@ class ToGetCard extends HTMLElement {
     if (field === "place") this._addFromForm(); else this._save();
   }
 
+  // The name box offers the names used before (its datalist) only while something's typed in it.
+  _offerNames(box) {
+    this._nameTyped = !!box.value;
+    if (this._nameTyped) box.setAttribute("list", "tg-names"); else box.removeAttribute("list");
+  }
+
   async _addFromForm() {
     const root = this.shadowRoot;
     const nameBox = root.querySelector('[data-field="summary"]');
@@ -507,6 +513,7 @@ class ToGetCard extends HTMLElement {
     this._combo = null;
     this._suggested = null;
     nameBox.value = "";
+    this._offerNames(nameBox);
     placeBox.value = "";
     placeBox.placeholder = this._placeHint();
     nameBox.focus();
@@ -529,6 +536,7 @@ class ToGetCard extends HTMLElement {
       // Not saved: give back what was typed, unless something new has been typed since.
       if (!nameBox.value && !placeBox.value) {
         nameBox.value = before.name;
+        this._offerNames(nameBox);
         placeBox.value = before.place;
         placeBox.placeholder = this._placeHint();
         if (!this._combo && before.combo) this._combo = { ...before.combo, open: false };   // a new place picked stays picked
@@ -692,6 +700,7 @@ class ToGetCard extends HTMLElement {
       if (this._suggested?.field === field) this._suggested = null;
       this._render();
     } else if (field === "summary") {
+      this._offerNames(ev.target);
       const box = this.shadowRoot.querySelector('[data-field="place"]');
       if (box) box.placeholder = this._placeHint();
     } else if (field?.startsWith("e-")) this._draft[field.slice(2)] = ev.target.value;
@@ -848,7 +857,9 @@ class ToGetCard extends HTMLElement {
     if (canChange) {
       const names = v.names.map((n) => `<option value="${tgEsc(n.name)}"></option>`).join("");
       html += `<form class="add" data-act="add-form" autocomplete="off">`
-        + `<input class="f-summary" data-field="summary" list="tg-names" placeholder="What do we need?" aria-label="What do we need?" enterkeyhint="done" maxlength="120" autocapitalize="sentences">`
+        // The names used before are offered only once something's typed: an empty box (just after adding, say)
+        // would otherwise pop the whole list open.
+        + `<input class="f-summary" data-field="summary"${this._nameTyped ? ' list="tg-names"' : ""} placeholder="What do we need?" aria-label="What do we need?" enterkeyhint="done" maxlength="120" autocapitalize="sentences">`
         + `<div class="combo" data-key="combo-place"><input class="f-place" data-field="place" ${this._comboAttrs("place")} placeholder="${tgEsc(this._placeHint())}" aria-label="Where it's coming from (optional)" enterkeyhint="done" maxlength="60" autocapitalize="words">`
         + `${this._optionsHtml("place")}</div>`
         + `<button class="addbtn" type="submit" data-key="add">Add</button>`

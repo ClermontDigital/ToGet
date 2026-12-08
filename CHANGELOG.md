@@ -1,3 +1,9 @@
+## 0.2.1
+
+- **No list of old names pops up after adding.** The name box offers the things you've added before only once
+  something's typed in it. Before, the box emptied and kept focus after Add, and some browsers then showed every
+  name ever used under it.
+
 ## 0.2.0
 
 - **Where from? lists the places you've used**, the busiest first, so the same shop doesn't end up on the list

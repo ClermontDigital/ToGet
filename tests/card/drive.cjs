@@ -77,7 +77,9 @@ async function main() {
     check("got is folded away", (await text(".toggle")) === "Got 3" && !(await has(".gotlist")));
 
     // Adding
+    check("an empty name box offers no names", (await attr('[data-field="summary"]', "list")) === null);
     await type('[data-field="summary"]', "Sandpaper");
+    check("... and offers the names used before once something's typed", (await attr('[data-field="summary"]', "list")) === "tg-names");
     await type('[data-field="place"]', "Bunnings");
     await p.keyboard.press("Enter");
     await sleep(350);
@@ -88,6 +90,7 @@ async function main() {
       const r = window.R(); return r.querySelector('[data-field="summary"]').value === "" && r.querySelector('[data-field="place"]').value === ""
         && r.activeElement === r.querySelector('[data-field="summary"]');
     }));
+    check("... and offers no names again, so none pop up after adding", (await attr('[data-field="summary"]', "list")) === null);
     check("count goes up", (await text(".count > [aria-hidden]")) === "8");
 
     await type('[data-field="summary"]', "dog food");
