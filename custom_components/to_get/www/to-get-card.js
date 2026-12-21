@@ -5,7 +5,7 @@
  * Colours come from the Home Assistant theme; set --to-get-accent to change the accent (or --tg-accent on ha-card,
  * from card-mod). The count strip also takes --tg-glow, --tg-name-size, --tg-name-transform and --tg-name-spacing.
  */
-const TG_VERSION = "0.2.1";
+const TG_VERSION = "0.2.2";
 
 const TG_OFFLINE = "Couldn't reach Home Assistant. Check the connection and try again.";
 const TG_STARTING = "Waiting for To Get to load in Home Assistant…";

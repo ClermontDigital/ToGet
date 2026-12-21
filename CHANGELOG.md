@@ -1,3 +1,8 @@
+## 0.2.2
+
+- **No change to the integration.** The automatic tests now keep habluetooth below version 10. Version 10
+  removed something Home Assistant's test tools patch before every test, so every test run failed.
+
 ## 0.2.1
 
 - **No list of old names pops up after adding.** The name box offers the things you've added before only once
