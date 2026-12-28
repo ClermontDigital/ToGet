@@ -2,7 +2,7 @@
 from datetime import timedelta
 
 import pytest
-from pytest_homeassistant_custom_component.common import async_fire_time_changed
+from pytest_homeassistant.common import async_fire_time_changed
 
 from custom_components.to_get import store as store_module
 from custom_components.to_get.const import DOMAIN, MAX_PLACE, MAX_SUMMARY

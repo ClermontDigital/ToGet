@@ -1,17 +1,8 @@
 """Shared fixtures."""
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.to_get.const import DOMAIN
-
-pytest_plugins = ["pytest_homeassistant_custom_component"]
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Make custom_components/to_get loadable in every test."""
-    yield
-
 
 @pytest.fixture
 async def entry(hass):
